@@ -1027,7 +1027,7 @@ entries:
     script: ndd_benchmark.py
     args: >-
       --benchmark-results-path={session_entry_dir}
-      --input-path={dataset:ndd_gretel_symptoms,jsonl}
+      --input-path={dataset:gretel_symptoms,jsonl}
       --output-path={session_entry_dir}/scratch/output
       --inference-server-type=dynamo
       --model-id=openai/gpt-oss-20b
@@ -1058,7 +1058,7 @@ entries:
     script: ndd_benchmark.py
     args: >-
       --benchmark-results-path={session_entry_dir}
-      --input-path={dataset:ndd_gretel_symptoms,jsonl}
+      --input-path={dataset:gretel_symptoms,jsonl}
       --output-path={session_entry_dir}/scratch/output
       --inference-server-type=ray-serve
       --model-id=openai/gpt-oss-20b
