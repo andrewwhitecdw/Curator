@@ -361,11 +361,11 @@ Supported `--viewer-url-template` placeholders:
 
 | Placeholder | Value |
 | --- | --- |
-| `{results_path}` | The configured results root directory, unmapped to the host-visible path when running in a container. |
+| `{results_path}` | The configured results root directory, mapped to the host-visible path when running in a container. |
 | `{results_path_url}` | URL-encoded `results_path`. |
 | `{session_name}` | The resolved session name, either from `--session-name` or the generated default. |
 | `{session_name_url}` | URL-encoded `session_name`. |
-| `{session_path}` | The full session result directory, equivalent to `{results_path}/{session_name}`, unmapped to the host-visible path when running in a container. |
+| `{session_path}` | The full session result directory, equivalent to `{results_path}/{session_name}`, mapped to the host-visible path when running in a container. |
 | `{session_path_url}` | URL-encoded `session_path`. |
 
 Use `results_path` when the viewer expects the results root and a separate `run` parameter. Use `session_path` when the viewer expects a single path directly to the session directory. Set either `viewer_url` or `viewer_url_template`, not both.
