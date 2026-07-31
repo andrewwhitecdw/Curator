@@ -28,6 +28,8 @@ _RESULTS_PATH = str(Path(__file__).resolve().parent)
 
 
 def _config(entries: list[dict], **overrides: object) -> dict:
+    if disallowed := set(overrides) & {"paths", "entries"}:
+        raise TypeError(f"_config does not accept {', '.join(sorted(disallowed))}")
     return {
         "paths": [{"name": "results_path", "host_path": _RESULTS_PATH}],
         "entries": entries,
@@ -184,3 +186,10 @@ def test_session_rejects_duplicate_data_setup_names() -> None:
                 data_setups=[setup, setup],
             )
         )
+
+
+def test_config_helper_rejects_overrides_for_required_keys() -> None:
+    with pytest.raises(TypeError, match="does not accept paths"):
+        _config([], paths="foo")
+    with pytest.raises(TypeError, match="does not accept entries"):
+        _config([{"name": "entry_a", "script": "benchmark.py"}], entries=[])
